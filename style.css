@@ -1,0 +1,236 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a;
+    color: #e5e7eb;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+}
+
+/* ================= Root Variables ================= */
+
+:root{
+    --app-bg : #0f172a;
+    --column-bg : #1e293b;
+    --task-bg : #020617;
+    --accent : #38bdf8;
+    --danger : #ef4444;
+
+    --pri-font-col : #e5e7eb;
+    --sec-font-col : #94a3b8;
+
+    --spacing-xs : 8px;
+    --spacing-sm : 12px;
+    --spacing-md : 16px;
+    --spacing-lg : 30px;
+    --spacing-xl : 40px;
+
+    --radius-xs : 4px;
+    --radius-sm : 8px;
+    --radius-md : 10px;
+    --radius-lg : 15px;
+    --radius-xl : 20px;
+}
+
+/* ================= Layout ================= */
+
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= Navbar ================= */
+
+nav{
+    width: 100%;
+    height: 60px;
+    background-color: var(--column-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid #334155;
+}
+
+nav h3{
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+nav button{
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: none;
+    outline: none;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+    color: #020617;
+    background-color: var(--accent);
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+nav button:hover{
+    transform: scale(0.95);
+}
+
+/* ================= Board ================= */
+
+section{
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    gap: 20px;
+}
+
+/* ================= Columns ================= */
+
+.task-column{
+    width: 100%;
+    height: 100%;
+    background-color: var(--column-bg);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md);
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.task-column .heading{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 600;
+    border-bottom: 1px solid #334155;
+}
+
+/* ================= Hover Column ================= */
+
+.hover-over{
+    border: 2px dashed var(--accent);
+    transform: scale(1.03);
+}
+
+/* ================= Task Card ================= */
+
+.task{
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--task-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid #334155;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+    cursor: grab;
+}
+
+.task h2{
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.task p{
+    font-size: 13px;
+    color: var(--sec-font-col);
+    margin-bottom: 10px;
+}
+
+/* ================= Delete Button ================= */
+
+.task button{
+    align-self: flex-end;
+    padding: 6px 12px;
+    border: none;
+    outline: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--danger);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.task button:hover{
+    transform: scale(0.95);
+}
+
+/* ================= Modal ================= */
+
+.model{
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.model.active{
+    display: flex;
+}
+
+.bg{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+}
+
+.model .center{
+    background-color: var(--column-bg);
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md) var(--spacing-lg);
+    gap: 15px;
+    border-radius: var(--radius-md);
+    z-index: 10;
+    width: 300px;
+}
+
+.model input,
+.model textarea{
+    background-color: var(--task-bg);
+    padding: var(--spacing-xs);
+    border: 1px solid #334155;
+    outline: none;
+    color: var(--pri-font-col);
+    border-radius: var(--radius-sm);
+}
+
+.model textarea{
+    resize: none;
+    height: 80px;
+}
+
+#addnewtask{
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: none;
+    outline: none;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+    color: #020617;
+    background-color: var(--accent);
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+    align-self: center;
+}
+
+#addnewtask:hover{
+    transform: scale(0.95);
+}
